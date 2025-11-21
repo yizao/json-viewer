@@ -1,0 +1,365 @@
+/* --- 悬浮图标 --- */
+#json-peeler-icon {
+    position: fixed;
+    width: 30px;
+    height: 30px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border-radius: 50%;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    z-index: 2147483646;
+    /* 极高的层级 */
+    cursor: pointer;
+    display: none;
+    /* 默认隐藏 */
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.2s, opacity 0.2s;
+    pointer-events: none;
+    /* 让图标不阻挡点击，仅作视觉提示 */
+}
+
+#json-peeler-icon::after {
+    content: "{ }";
+    color: white;
+    font-size: 12px;
+    font-weight: bold;
+    font-family: monospace;
+}
+
+/* --- 模态框背景 --- */
+#json-peeler-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(5px);
+    z-index: 2147483647;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s;
+}
+
+#json-peeler-modal.active {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+/* --- 内容容器 --- */
+.peeler-container {
+    width: 80%;
+    height: 80%;
+    background: #1e1e1e;
+    /* VS Code 风格深色背景 */
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1px solid #333;
+}
+
+/* --- 顶部栏 --- */
+.peeler-header {
+    padding: 10px 20px;
+    background: #252526;
+    border-bottom: 1px solid #333;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: #ccc;
+    font-family: sans-serif;
+    font-size: 14px;
+}
+
+.peeler-tips {
+    font-size: 12px;
+    color: #888;
+}
+
+.key-badge {
+    background: #3c3c3c;
+    padding: 2px 6px;
+    border-radius: 4px;
+    color: #fff;
+    font-family: monospace;
+    margin: 0 2px;
+}
+
+/* --- 顶部栏 (微调) --- */
+.peeler-header {
+    padding: 10px 20px;
+    background: #252526;
+    border-bottom: 1px solid #333;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: #ccc;
+    font-family: sans-serif;
+    font-size: 14px;
+}
+
+.key-badge {
+    background: #3c3c3c;
+    padding: 2px 6px;
+    border-radius: 4px;
+    color: #fff;
+    font-family: monospace;
+    border: 1px solid #555;
+    margin: 0 2px;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+/* --- JSON 内容区 --- */
+.peeler-content {
+    flex: 1;
+    overflow: auto;
+    padding: 20px;
+    font-family: 'Consolas', 'Monaco', monospace;
+    font-size: 14px;
+    color: #d4d4d4;
+    white-space: pre-wrap;
+    word-break: break-all;
+}
+
+/* --- 语法高亮 --- */
+.json-key {
+    color: #9cdcfe;
+}
+
+.json-string {
+    color: #ce9178;
+}
+
+.json-number {
+    color: #b5cea8;
+}
+
+.json-boolean {
+    color: #569cd6;
+}
+
+.json-null {
+    color: #569cd6;
+}
+
+/* --- 错误提示 --- */
+.peeler-error {
+    color: #f48771;
+    font-weight: bold;
+    padding: 20px;
+    text-align: center;
+}
+
+/* --- 保持原有的基础样式 (图标/模态框/头部) --- */
+#json-peeler-icon {
+    position: fixed;
+    width: 30px;
+    height: 30px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border-radius: 50%;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    z-index: 2147483646;
+    cursor: pointer;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.2s, opacity 0.2s;
+    pointer-events: none;
+}
+
+#json-peeler-icon::after {
+    content: "{ }";
+    color: white;
+    font-size: 12px;
+    font-weight: bold;
+    font-family: monospace;
+}
+
+#json-peeler-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(5px);
+    z-index: 2147483647;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s;
+}
+
+#json-peeler-modal.active {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.peeler-container {
+    width: 80%;
+    height: 80%;
+    background: #1e1e1e;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1px solid #333;
+}
+
+.peeler-header {
+    padding: 10px 20px;
+    background: #252526;
+    border-bottom: 1px solid #333;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: #ccc;
+    font-family: sans-serif;
+    font-size: 14px;
+    flex-shrink: 0;
+    /* 防止头部被压缩 */
+}
+
+.peeler-tips {
+    font-size: 12px;
+    color: #888;
+}
+
+.key-badge {
+    background: #3c3c3c;
+    padding: 2px 6px;
+    border-radius: 4px;
+    color: #fff;
+    font-family: monospace;
+    border: 1px solid #555;
+    margin: 0 2px;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+/* --- JSON Tree 样式 (核心修改) --- */
+.peeler-content {
+    flex: 1;
+    overflow: auto;
+    padding: 20px;
+    font-family: 'Consolas', 'Monaco', monospace;
+    font-size: 14px;
+    line-height: 1.5;
+    color: #d4d4d4;
+    white-space: pre-wrap;
+    word-break: break-all;
+    user-select: text;
+    /* 允许选中文字以便下钻 */
+}
+
+.json-tree-container {
+    padding-left: 5px;
+}
+
+.json-node {
+    position: relative;
+    padding-left: 20px;
+    /* 给箭头留空间 */
+}
+
+/* 折叠箭头 */
+.json-caret {
+    position: absolute;
+    left: 0;
+    top: 4px;
+    width: 0;
+    height: 0;
+    border-left: 5px solid #c5c5c5;
+    border-top: 4px solid transparent;
+    border-bottom: 4px solid transparent;
+    cursor: pointer;
+    transition: transform 0.1s;
+}
+
+/* 展开状态的箭头 */
+.json-caret.expanded {
+    transform: rotate(90deg);
+}
+
+/* 隐藏子节点 */
+.json-children {
+    display: none;
+    margin-left: 5px;
+    border-left: 1px solid #333;
+    /* 缩进辅助线 */
+    padding-left: 10px;
+}
+
+.json-children.visible {
+    display: block;
+}
+
+/* 数据类型颜色 (VS Code 风格) */
+.json-key {
+    color: #9cdcfe;
+}
+
+/* 蓝色 Key */
+.json-string {
+    color: #ce9178;
+}
+
+/* 橙色 String */
+.json-number {
+    color: #b5cea8;
+}
+
+/* 绿色 Number */
+.json-boolean {
+    color: #569cd6;
+}
+
+/* 蓝色 Boolean */
+.json-null {
+    color: #569cd6;
+}
+
+.json-separator {
+    color: #d4d4d4;
+}
+
+.json-preview {
+    color: #888;
+    font-style: italic;
+    font-size: 0.9em;
+    margin-left: 5px;
+}
+
+/* 选中区域高亮辅助 */
+.peeler-content ::selection {
+    background: rgba(38, 79, 120, 0.8);
+    /* VS Code 选中色 */
+}
+
+
+/* 当按住功能键时，给容器添加 mod-active 类 */
+.peeler-container.mod-active .json-string {
+    cursor: pointer;
+    text-decoration: underline;
+    text-decoration-style: dotted;
+    /* 虚线更优雅 */
+    text-decoration-color: #666;
+    opacity: 0.9;
+}
+
+.peeler-container.mod-active .json-string:hover {
+    color: #4fc1ff;
+    /* 悬停变亮色 */
+    text-decoration-style: solid;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 2px;
+}

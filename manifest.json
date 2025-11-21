@@ -1,0 +1,27 @@
+{
+    "manifest_version": 3,
+    "name": "JSON Peeler - Pro",
+    "version": "2.0",
+    "description": "选中顺手解析JSON，支持自定义快捷键。",
+    "content_scripts": [
+        {
+            "matches": [
+                "<all_urls>"
+            ],
+            "css": [
+                "style.css"
+            ],
+            "js": [
+                "content.js"
+            ]
+        }
+    ],
+    "permissions": [
+        "activeTab",
+        "storage"
+    ],
+    "options_ui": {
+        "page": "options.html",
+        "open_in_tab": false
+    }
+}
